@@ -6,6 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://etfhuwopqjderqutlyhk.supabase.co wss://etfhuwopqjderqutlyhk.supabase.co https://world.openfoodfacts.org https://api.nal.usda.gov; form-action 'none'">
 <meta name="theme-color" content="#0f1720">
 <title>Fat-Loss Planner</title>
+<script src="i18n.js"></script>
+<script src="i18n-es.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -996,7 +998,7 @@ function renderLib(){
   var q=$('fQ').value.trim().toLowerCase(),c=$('fCat').value,eq=$('fEq').value,lv=$('fLv').value,g=$('fGoal').value;
   var list=W.custom.map(function(r){return [r,true];}).concat(LIB.map(function(r){return [r,false];})).filter(function(p){var r=p[0];
     if(c&&r.cat!==c)return false;if(eq&&[].concat(r.equip).indexOf(eq)<0)return false;if(lv&&r.level!==lv)return false;if(g&&[].concat(r.goal).indexOf(g)<0)return false;
-    if(q){var hay=(r.name+' '+r.cat+' '+r.desc+' '+r.ex.map(function(e){return e.n+' '+e.g;}).join(' ')).toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});}
+    if(q){var hay=(r.name+' '+r.cat+' '+r.desc+' '+r.ex.map(function(e){return e.n+' '+e.g;}).join(' ')).toLowerCase();if(window.__t&&window.__lang==='es'){var T=window.__t;hay+=' '+(T(r.name)+' '+T(r.cat)+' '+T(r.desc)+' '+r.ex.map(function(e){return T(e.n)+' '+T(e.g);}).join(' ')).toLowerCase();}return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});}
     return true;});
   $('fCount').textContent=list.length+' of '+(LIB.length+W.custom.length)+' routines';
   $('lib').innerHTML=list.map(function(p){return rcard(p[0],p[1]);}).join('')||'<div class="muted">No routines match.</div>';
@@ -1024,7 +1026,7 @@ $('myR').addEventListener('change',function(e){var s=e.target;if(!s.hasAttribute
 // ---- custom editor
 $('cCat').innerHTML=opts(CATS);$('cEquip').innerHTML=opts(EQS);$('cLevel').innerHTML=opts(LVS);$('cGoal').innerHTML=opts(GOALS);
 function exRow(e){e=e||{n:'',g:'chest',t:'w',s:3,r:'10',rest:60};
-  return '<div class="cex"><input class="cn" placeholder="Exercise name" value="'+esc(e.n)+'"><select>'+GROUPS.map(function(g){return '<option'+(g===e.g?' selected':'')+'>'+g+'</option>';}).join('')+'</select>'+
+  return '<div class="cex"><input class="cn" placeholder="Exercise name" value="'+esc(e.n)+'"><select>'+GROUPS.map(function(g){return '<option value="'+g+'"'+(g===e.g?' selected':'')+'>'+g+'</option>';}).join('')+'</select>'+
   '<select><option value="w"'+(e.t==='w'?' selected':'')+'>weights</option><option value="b"'+(e.t==='b'?' selected':'')+'>bodyweight</option><option value="t"'+(e.t==='t'?' selected':'')+'>timed/cardio</option></select>'+
   '<input type="number" min="1" max="20" value="'+e.s+'" aria-label="Sets"><input value="'+esc(e.r)+'" aria-label="Reps"><input type="number" min="0" step="15" value="'+e.rest+'" aria-label="Rest seconds"><button class="sm" data-rmrow aria-label="Remove">✕</button></div>';}
 function loadEditor(r){
@@ -1096,7 +1098,7 @@ function renderProgress(){
   // exercises
   var names=Object.keys(H).sort();
   if(names.indexOf(UI.exSel)<0)UI.exSel=names.slice().sort(function(a,b){return H[b].best.e1-H[a].best.e1;})[0]||'';
-  $('exSel').innerHTML=names.length?names.map(function(n){return '<option'+(n===UI.exSel?' selected':'')+'>'+esc(n)+'</option>';}).join(''):'<option value="">Log weighted sets to see PRs</option>';
+  $('exSel').innerHTML=names.length?names.map(function(n){return '<option value="'+esc(n)+'"'+(n===UI.exSel?' selected':'')+'>'+esc(n)+'</option>';}).join(''):'<option value="">Log weighted sets to see PRs</option>';
   var h=H[UI.exSel];
   if(h){var ps=Object.keys(h.pts).sort();
     $('exStats').innerHTML='<div class="stat"><div class="v">'+wDisp(h.heavy.w)+' '+unit()+' × '+h.heavy.r+'</div><div class="l">Heaviest set ('+fmtD(h.heavy.d,{month:'short',day:'numeric'})+')</div></div><div class="stat"><div class="v">'+wDisp(h.best.e1)+' '+unit()+'</div><div class="l">Best est. 1RM ('+wDisp(h.best.w)+'×'+h.best.r+')</div></div><div class="stat"><div class="v">'+ps.length+'</div><div class="l">Sessions logged</div></div>';
